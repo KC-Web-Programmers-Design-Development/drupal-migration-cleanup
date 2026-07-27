@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Drupal Migration Cleanup
- * Description: Step-by-step removal of Drupal migration artifacts — orphaned CPTs, stale meta, and FG redirect migration. Auto-detects what's present; works on both attcnetwork and pttcnetwork.
+ * Description: Step-by-step removal of Drupal migration artifacts — orphaned CPTs, stale meta, and FG redirect migration. Auto-detects what's present; works across multiple network sites.
  * Version: 1.2.0
  * Author: KC Web Programmers
  */
@@ -28,7 +28,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 
 // ── Artifact CPT registry ─────────────────────────────────────────────────────
 // Ordered for safe deletion: no-dependency types first, fancy_page (has nav items)
-// before file (largest batch). educational_resource last (attc-only).
+// before file (largest batch). educational_resource last (site-specific).
 
 function dmc_artifact_cpts() {
 	return [
